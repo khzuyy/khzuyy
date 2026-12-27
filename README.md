@@ -21,9 +21,9 @@
 
 ### About Me
 
-- 🎓 Undergraduate student at **University of Information Technology (UIT — VNU-HCM)**, Ho Chi Minh City, Vietnam.
-- 💻 Exploring **software development**, **data analytics**, and **enterprise systems** through coursework and hands-on projects.
-- 🌱 Continuously learning new tools, strengthening core fundamentals, and improving code quality every day.
+- Undergraduate student at **University of Information Technology (UIT — VNU-HCM)**, Ho Chi Minh City, Vietnam.
+- Exploring **software development**, **data analytics**, and **enterprise systems** through coursework and hands-on projects.
+- Continuously learning new tools, strengthening core fundamentals, and improving code quality every day.
 
 ---
 
