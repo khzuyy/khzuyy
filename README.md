@@ -69,23 +69,5 @@
 | [**Project Name**](https://github.com/khzuyy/repo-name) | Short description of what it solves | Tech 1, Tech 2, Tech 3 |
 -->
 
----
-
-### GitHub Analytics
-
-<div align="center">
-  <img src="./profile/neofetch.svg" alt="khzuyy GitHub Neofetch" width="85%" />
-  <br /><br />
-  <img src="./profile/top-lang.svg" alt="khzuyy Top Languages (Terminal ASCII)" width="85%" />
-</div>
-
----
-
-### Terminal Contribution Graph
-
-<div align="center">
-  <img src="./profile/graph.svg" alt="khzuyy Terminal ASCII Contribution Graph" width="90%" />
-</div>
-
 <!-- Footer Wave Banner -->
 <img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:0F2027,50:203A43,100:2C5364&height=90&section=footer" alt="Footer Banner" />
