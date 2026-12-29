@@ -74,27 +74,17 @@
 ### GitHub Analytics
 
 <div align="center">
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./profile/stats-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="./profile/stats-light.svg" />
-  <img alt="khzuyy's GitHub Stats" src="./profile/stats-light.svg" height="155" />
-</picture>
-&nbsp;
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./profile/top-langs-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="./profile/top-langs-light.svg" />
-  <img alt="khzuyy's Top Languages" src="./profile/top-langs-light.svg" height="155" />
-</picture>
-
+  <img src="./profile/neofetch.svg" alt="khzuyy GitHub Neofetch" width="85%" />
+  <br /><br />
+  <img src="./profile/top-lang.svg" alt="khzuyy Top Languages (Terminal ASCII)" width="85%" />
 </div>
 
 ---
 
-### Git Bonsai
+### Terminal Contribution Graph
 
 <div align="center">
-  <img src="./output/bonsai-growth.gif" width="384" alt="khzuyy's Git Bonsai" />
+  <img src="./profile/graph.svg" alt="khzuyy Terminal ASCII Contribution Graph" width="90%" />
 </div>
 
 <!-- Footer Wave Banner -->

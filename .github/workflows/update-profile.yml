@@ -1,4 +1,4 @@
-name: Update Profile Analytics & Bonsai
+name: Update Terminal ASCII Profile
 
 on:
   schedule:
@@ -20,56 +20,27 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v5
 
-      - name: Generate GitHub Stats card (Dark)
-        uses: stats-organization/github-readme-stats-action@v2
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
         with:
-          card: stats
-          options: username=${{ github.repository_owner }}&show_icons=true&hide_border=true&hide_rank=true&bg_color=00000000&title_color=E2E8F0&text_color=94A3B8&icon_color=64748B&card_width=380
-          path: profile/stats-dark.svg
-          token: ${{ secrets.GITHUB_TOKEN }}
-          fail_on_error: true
+          node-version: "22"
 
-      - name: Generate GitHub Stats card (Light)
-        uses: stats-organization/github-readme-stats-action@v2
-        with:
-          card: stats
-          options: username=${{ github.repository_owner }}&show_icons=true&hide_border=true&hide_rank=true&bg_color=00000000&title_color=0F172A&text_color=475569&icon_color=64748B&card_width=380
-          path: profile/stats-light.svg
-          token: ${{ secrets.GITHUB_TOKEN }}
-          fail_on_error: true
+      - name: Generate Terminal ASCII SVGs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p profile
+          npm install --no-save github-readme-insight-terminal-ascii@1.7.0
+          npx github-graph-ascii --user "${{ github.repository_owner }}" --type neofetch --theme mac --color --output profile/neofetch.svg
+          npx github-graph-ascii --user "${{ github.repository_owner }}" --type top-lang --theme mac --top 6 --output profile/top-lang.svg
+          npx github-graph-ascii --user "${{ github.repository_owner }}" --type graph --theme mac --output profile/graph.svg
 
-      - name: Generate Top Languages card (Dark)
-        uses: stats-organization/github-readme-stats-action@v2
-        with:
-          card: top-langs
-          options: username=${{ github.repository_owner }}&layout=compact&langs_count=6&hide_border=true&bg_color=00000000&title_color=E2E8F0&text_color=94A3B8&card_width=340
-          path: profile/top-langs-dark.svg
-          token: ${{ secrets.GITHUB_TOKEN }}
-          fail_on_error: true
-
-      - name: Generate Top Languages card (Light)
-        uses: stats-organization/github-readme-stats-action@v2
-        with:
-          card: top-langs
-          options: username=${{ github.repository_owner }}&layout=compact&langs_count=6&hide_border=true&bg_color=00000000&title_color=0F172A&text_color=475569&card_width=340
-          path: profile/top-langs-light.svg
-          token: ${{ secrets.GITHUB_TOKEN }}
-          fail_on_error: true
-
-      - name: Grow Git Bonsai
-        uses: egorthinks/git-bonsai@v1
-        with:
-          github-token: ${{ secrets.GITHUB_TOKEN }}
-          output-dir: output
-          commit: "false"
-          season: auto
-
-      - name: Commit and push updated assets
+      - name: Commit and push updated SVGs
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add profile/*.svg output/
+          git add profile/neofetch.svg profile/top-lang.svg profile/graph.svg
           if ! git diff --staged --quiet; then
-            git commit -m "chore: update profile analytics and tend git-bonsai"
+            git commit -m "chore: update terminal ASCII profile cards"
             git push
           fi
