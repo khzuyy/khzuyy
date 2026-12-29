@@ -1,4 +1,4 @@
-name: Update Profile Cards & 3D Contrib
+name: Update Profile Analytics & Bonsai
 
 on:
   schedule:
@@ -24,7 +24,7 @@ jobs:
         uses: stats-organization/github-readme-stats-action@v2
         with:
           card: stats
-          options: username=${{ github.repository_owner }}&show_icons=true&rank_icon=github&bg_color=45,0F2027,162B36,203A43&title_color=38BDF8&text_color=E2E8F0&icon_color=5EEAD4&ring_color=38BDF8&border_color=2C5364&border_radius=12
+          options: username=${{ github.repository_owner }}&show_icons=true&hide_border=true&hide_rank=true&bg_color=00000000&title_color=E2E8F0&text_color=94A3B8&icon_color=64748B&card_width=380
           path: profile/stats-dark.svg
           token: ${{ secrets.GITHUB_TOKEN }}
           fail_on_error: true
@@ -33,7 +33,7 @@ jobs:
         uses: stats-organization/github-readme-stats-action@v2
         with:
           card: stats
-          options: username=${{ github.repository_owner }}&show_icons=true&rank_icon=github&bg_color=45,F8FAFC,EFF6FF&title_color=0F4C75&text_color=1E293B&icon_color=0284C7&ring_color=0284C7&border_color=CBD5E1&border_radius=12
+          options: username=${{ github.repository_owner }}&show_icons=true&hide_border=true&hide_rank=true&bg_color=00000000&title_color=0F172A&text_color=475569&icon_color=64748B&card_width=380
           path: profile/stats-light.svg
           token: ${{ secrets.GITHUB_TOKEN }}
           fail_on_error: true
@@ -42,7 +42,7 @@ jobs:
         uses: stats-organization/github-readme-stats-action@v2
         with:
           card: top-langs
-          options: username=${{ github.repository_owner }}&layout=donut&langs_count=6&bg_color=45,0F2027,162B36,203A43&title_color=38BDF8&text_color=E2E8F0&border_color=2C5364&border_radius=12
+          options: username=${{ github.repository_owner }}&layout=compact&langs_count=6&hide_border=true&bg_color=00000000&title_color=E2E8F0&text_color=94A3B8&card_width=340
           path: profile/top-langs-dark.svg
           token: ${{ secrets.GITHUB_TOKEN }}
           fail_on_error: true
@@ -51,23 +51,25 @@ jobs:
         uses: stats-organization/github-readme-stats-action@v2
         with:
           card: top-langs
-          options: username=${{ github.repository_owner }}&layout=donut&langs_count=6&bg_color=45,F8FAFC,EFF6FF&title_color=0F4C75&text_color=1E293B&border_color=CBD5E1&border_radius=12
+          options: username=${{ github.repository_owner }}&layout=compact&langs_count=6&hide_border=true&bg_color=00000000&title_color=0F172A&text_color=475569&card_width=340
           path: profile/top-langs-light.svg
           token: ${{ secrets.GITHUB_TOKEN }}
           fail_on_error: true
 
-      - name: Generate 3D Contribution Skyline
-        uses: yoshi389111/github-profile-3d-contrib@v0.9.3
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          USERNAME: ${{ github.repository_owner }}
+      - name: Grow Git Bonsai
+        uses: egorthinks/git-bonsai@v1
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          output-dir: output
+          commit: "false"
+          season: auto
 
-      - name: Commit and push updated SVGs
+      - name: Commit and push updated assets
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add profile/*.svg profile-3d-contrib/*.svg
+          git add profile/*.svg output/
           if ! git diff --staged --quiet; then
-            git commit -m "chore: update profile analytics and 3D contribution graph"
+            git commit -m "chore: update profile analytics and tend git-bonsai"
             git push
           fi
