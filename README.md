@@ -78,27 +78,27 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./profile/stats-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="./profile/stats-light.svg" />
-  <img alt="khzuyy's GitHub Stats" src="./profile/stats-light.svg" height="165" />
+  <img alt="khzuyy's GitHub Stats" src="./profile/stats-light.svg" height="195" />
 </picture>
 &nbsp;
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./profile/top-langs-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="./profile/top-langs-light.svg" />
-  <img alt="khzuyy's Top Languages" src="./profile/top-langs-light.svg" height="165" />
+  <img alt="khzuyy's Top Languages" src="./profile/top-langs-light.svg" height="195" />
 </picture>
 
 </div>
 
 ---
 
-### Contribution Graph
+### 3D Contribution Skyline
 
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./profile/github-snake-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="./profile/github-snake.svg" />
-  <img alt="GitHub Contribution Snake" src="./profile/github-snake.svg" />
+  <source media="(prefers-color-scheme: dark)" srcset="./profile-3d-contrib/profile-night-view.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./profile-3d-contrib/profile-green-animate.svg" />
+  <img alt="3D GitHub Contribution Skyline" src="./profile-3d-contrib/profile-night-view.svg" width="90%" />
 </picture>
 
 </div>
